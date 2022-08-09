@@ -1,3 +1,11 @@
 Inventory Slot Transfer (IST) is a glitch, discovered by zxrobin, that can transfer items between save files, change item counts, and modify weapon properties.
 
 _This is a relatively new glitch that is still being investigated. This information may be frequently updated or become outdated._
+
+## Mechanics
+
+Inventory Slot Transfer is possible because the game maintains an exploitable value, known as `mCount`, that represents the number of occupied item slots in the player's inventory. Normally `mCount` is accurate, but by exploiting a menu overload glitch, `mCount` can be decreased, causing it to be out of sync with the actual number of occupied item slots in the player's inventory. Since the game uses `mCount` to clear the player's inventory before loading a save, items from the end of the player's inventory before the load will be transferred to the beginning of the newly loaded inventory. Factors can cause side effects including changing item counts, modifying weapon properties, duplicating one-of-a-kind armor, and creating extra arrow slots.
+
+The game also uses `mCount` to determine whether to sort the player's inventory and whether to show an empty inventory. If `mCount` is greater than `1`, the game will sort the player's inventory after loading and upon changes. In this context, sorting means putting items on the correct inventory tabs, and it is separate from the sort action the player can invoke by pressing the <kbd>Y</kbd> button on the menu, which sorts items within their tabs. For example, if a player drops a sword and picks it back up, the game will put the sword at the end of the Weapons tab if `mCount` is greater than `1`.
+
+If `mCount` is less than or equal to `1`, the game will not sort the player's inventory. For example, if the player drops a sword and picks it back up, and if `mCount` is less than or equal to `1`, the game will place the sword at the end of the player's inventory _after_ the Key Items tab, in a glitched Weapons tab containing only that sword.
